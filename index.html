@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iftikhar Muhammad, Ph.D. · Economics, NLP &amp; LLMs</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      backdrop-filter: blur(6px);
+    }
+    .nav-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    nav a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Layout */
+    main { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.5rem 2.5rem; }
+    section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 2.35rem; line-height: 1.2; margin: 0.45rem 0 0.75rem; }
+    h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+    h3 { font-size: 1.12rem; margin-bottom: 0.25rem; }
+    h4 { font-size: 0.95rem; color: var(--accent); margin: 1.25rem 0 0.5rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .subtitle {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .section-desc { color: var(--muted); margin-bottom: 1.6rem; }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-tagline { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text); }
+    .hero-bio { color: var(--muted); max-width: 660px; }
+    .hero-meta { margin-top: 0.9rem; font-size: 0.92rem; color: var(--muted); }
+    .hero img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      flex-shrink: 0;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    /* Pills & Grids */
+    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    /* Timeline & Lists */
+    .item { margin-bottom: 1.4rem; }
+    .date { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    .meta-sub { font-size: 0.92rem; color: var(--muted); margin-top: 0.15rem; }
+    ul.clean-list { margin: 0.45rem 0 0 1.2rem; color: var(--muted); }
+    ul.clean-list li { margin-bottom: 0.3rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.14rem 0.55rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .badge-muted {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .pub-item {
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+    }
+    .pub-citation { color: var(--muted); font-size: 0.94rem; margin: 0.25rem 0 0.4rem; }
+
+    /* Booking Form */
+    form { display: grid; gap: 0.9rem; max-width: 560px; margin-top: 0.9rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media print {
+      header, #services, #booking, #contact, .btn-row, .btn { display: none !important; }
+      section { border: none; padding: 1rem 0; }
+      .card, .pub-item { background: #fff; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">Iftikhar Muhammad, Ph.D.</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#cv">CV</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#conferences">Conferences</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="subtitle">Economics &amp; Finance · NLP &amp; Large Language Models</div>
+        <h1>Iftikhar Muhammad, Ph.D.</h1>
+        <p class="hero-tagline">Applying econometrics, machine learning, and LLMs to financial markets, energy, and complex data.</p>
+        <p class="hero-bio">
+          Ph.D. in Economics and Finance from the University of Verona (2021–2026), with international research experience across Italy, Germany, Slovenia, Türkiye, and Pakistan. My work combines econometric modelling, natural language processing, machine learning, and large language models to extract actionable insights from structured and unstructured data.
+        </p>
+        <p class="hero-meta">
+          📍 Dept. of Economics, University of Verona, Verona, Italy ·
+          <a href="mailto:iftikhar.muhammad@univr.it">iftikhar.muhammad@univr.it</a>
+        </p>
+        <div class="btn-row">
+          <a href="#contact" class="btn">Get in touch</a>
+          <a href="#publications" class="btn btn-outline">View publications</a>
+        </div>
+      </div>
+      <!-- Add a square headshot named profile.jpg in the same folder -->
+      <img src="profile.jpg" alt="Iftikhar Muhammad" onerror="this.style.display='none'" />
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p class="section-desc">Quantitative research at the intersection of economics, data analytics, and AI</p>
+      <p>
+        <strong>In plainer terms:</strong> I use statistical models and language AI to read financial news, economic data, and public surveys—helping explain how markets react and how households make energy and sustainability decisions.
+      </p>
+      <p style="margin-top: 0.9rem; color: var(--muted);">
+        My research spans econometric modelling, panel and time-series econometrics, causal inference, natural language processing, transformer-based language models, and predictive analytics. Across university teaching, funded research projects, and visiting fellowships, I focus on turning rich datasets into transparent, evidence-based conclusions.
+      </p>
+    </section>
+
+    <!-- CV: EDUCATION, TEACHING, HONORS -->
+    <section id="cv">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h2>Curriculum Vitae</h2>
+          <p class="section-desc">Education, teaching experience, and honors &amp; grants</p>
+        </div>
+        <button class="btn btn-outline" onclick="window.print()">Download / Print CV</button>
+      </div>
+
+      <h4>Education</h4>
+      <div class="item">
+        <div class="date">October 2021 – July 2026</div>
+        <h3>Ph.D. in Economics and Finance</h3>
+        <p class="meta-sub">University of Verona, Verona, Italy</p>
+        <div class="pills">
+          <span class="pill">Financial Economics</span>
+          <span class="pill">Computational Economics</span>
+          <span class="pill">Natural Language Processing</span>
+          <span class="pill">Machine Learning</span>
+          <span class="pill">Large Language Models</span>
+          <span class="pill">Asset Pricing</span>
+          <span class="pill">Sentiment Analysis</span>
+          <span class="pill">Text Analytics</span>
+          <span class="pill">Predictive Analytics</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="date">September 2016 – July 2018</div>
+        <h3>M.A. in Economics</h3>
+        <p class="meta-sub">Erciyes University, Kayseri, Türkiye</p>
+        <div class="pills">
+          <span class="pill">Environmental Economics</span>
+          <span class="pill">Renewable Energy</span>
+          <span class="pill">Household Behavior</span>
+          <span class="pill">Survey Research</span>
+          <span class="pill">Applied Econometrics</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="date">September 2010 – July 2014</div>
+        <h3>B.S. in Economics and Finance</h3>
+        <p class="meta-sub">International Islamic University Islamabad, Pakistan</p>
+      </div>
+
+      <h4>Teaching Experience</h4>
+      <div class="item">
+        <div class="date">September 2018 – July 2021</div>
+        <h3>Teaching Assistant</h3>
+        <p class="meta-sub">Ibn Haldun University, Istanbul, Türkiye</p>
+        <p style="margin-top: 0.45rem; font-size: 0.94rem;"><strong>Courses:</strong> Intermediate Microeconomics, Intermediate Macroeconomics, Advanced Microeconomics, Advanced Macroeconomics, Econometrics, Calculus, Game Theory.</p>
+        <p style="margin-top: 0.25rem; font-size: 0.94rem; color: var(--muted);"><strong>Assisted Professors:</strong> Prof. Fuat Erdal, Prof. Rasim Özcan, Prof. Asad ul Islam Khan, Prof. Şerife Genç Ileri.</p>
+      </div>
+
+      <h4>Honors and Grants</h4>
+      <div class="grid-2">
+        <div class="card">
+          <div class="date">October 2021 – February 2026</div>
+          <h3>Ph.D. Scholarship</h3>
+          <p class="meta-sub">Awarded by the Italian Ministry of University and Research</p>
+        </div>
+        <div class="card">
+          <div class="date">September 2016 – August 2018</div>
+          <h3>Master’s Degree Scholarship</h3>
+          <p class="meta-sub">Two-Year Scholarship offered by Türkiye Bursları Program, Türkiye</p>
+        </div>
+        <div class="card">
+          <div class="date">May 2017 – April 2018</div>
+          <h3>Research Grant (TÜBİTAK)</h3>
+          <p class="meta-sub">Project: Analyzing Turkish citizen’s willingness to pay for green electricity · The Scientific and Technological Research Council of Turkey</p>
+        </div>
+        <div class="card">
+          <div class="date">August 2014</div>
+          <h3>Gold Medal for Academic Excellence</h3>
+          <p class="meta-sub">Awarded for achieving the highest academic standing in B.S. Economics and Finance</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH INTERESTS & EXPERIENCE -->
+    <section id="research">
+      <h2>Research Interests &amp; Experience</h2>
+      <p class="section-desc">Methodological pillars, international research visits, and funded projects</p>
+
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div class="card">
+          <h3>Artificial Intelligence &amp; Natural Language Processing</h3>
+          <div class="pills">
+            <span class="pill">Large Language Models</span>
+            <span class="pill">Natural Language Processing</span>
+            <span class="pill">Machine Learning</span>
+            <span class="pill">Transformer-based Language Models</span>
+            <span class="pill">Lexicon-based NLP</span>
+            <span class="pill">Text Mining</span>
+            <span class="pill">Sentiment Analysis</span>
+            <span class="pill">Prompt Engineering</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Econometrics &amp; Quantitative Methods</h3>
+          <div class="pills">
+            <span class="pill">Econometric Modelling</span>
+            <span class="pill">Panel Data Econometrics</span>
+            <span class="pill">Time Series Econometrics</span>
+            <span class="pill">Predictive Modelling &amp; Forecasting</span>
+            <span class="pill">Causal Inference</span>
+            <span class="pill">Instrumental Variable Methods</span>
+            <span class="pill">Survey Research</span>
+            <span class="pill">Contingent Valuation Methods</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Financial Economics &amp; Behavioral Finance</h3>
+          <div class="pills">
+            <span class="pill">Financial Economics</span>
+            <span class="pill">Behavioral Finance</span>
+            <span class="pill">Asset Pricing</span>
+            <span class="pill">Investor Sentiment</span>
+            <span class="pill">Financial Text Analytics</span>
+            <span class="pill">Stock Return Prediction</span>
+            <span class="pill">Financial Risk Assessment</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Energy, Environment &amp; Research Data</h3>
+          <div class="pills">
+            <span class="pill">Sustainable Development</span>
+            <span class="pill">Renewable Energy Economics</span>
+            <span class="pill">Environmental Economics</span>
+            <span class="pill">Energy Transition</span>
+            <span class="pill">Climate Policy &amp; Carbon Emissions</span>
+            <span class="pill">Willingness-to-Pay Analysis</span>
+            <span class="pill">Dataset &amp; Corpus Development</span>
+            <span class="pill">Financial News Analytics</span>
+          </div>
+        </div>
+      </div>
+
+      <h4>Research Visits</h4>
+      <div class="item">
+        <div class="date">Oct 2025 – Feb 2026 · Hamburg, Germany</div>
+        <h3>Visiting Researcher — Hub of Computing &amp; Data Science, University of Hamburg</h3>
+        <p class="meta-sub">Host Supervisor: Prof. Dr. Chris Biemann</p>
+        <p style="margin-top: 0.35rem; color: var(--muted);">Research: Forecasting Risk-Adjusted Stock Returns with LLM-Derived Firm-Level Sentiment.</p>
+      </div>
+
+      <div class="item">
+        <div class="date">Jul 2025 – Sep 2025 · Islamabad, Pakistan</div>
+        <h3>Visiting Researcher — Artificial Intelligence Technology Center, National Centre for Physics</h3>
+        <p class="meta-sub">Host Supervisor: Prof. Dr. Syed Khursheed Hasnain</p>
+        <p style="margin-top: 0.35rem; color: var(--muted);">Research: Firm-Level Financial Sentiment Analysis and Asset Pricing.</p>
+      </div>
+
+      <div class="item">
+        <div class="date">Sep 2024 – Nov 2024 · Ljubljana, Slovenia</div>
+        <h3>Visiting Researcher — Faculty of Computer and Information Science, University of Ljubljana</h3>
+        <p class="meta-sub">Host Supervisor: Prof. Dr. Slavko Žitnik</p>
+        <p style="margin-top: 0.35rem; color: var(--muted);">Research: Benchmarking Large Language Models for Target-Based Financial Sentiment Analysis.</p>
+      </div>
+
+      <h4>Research Assistant — TÜBİTAK-Funded Project</h4>
+      <div class="item">
+        <div class="date">May 2017 – April 2018 · Kayseri, Türkiye</div>
+        <h3>Research Assistant — Abdullah Gül University</h3>
+        <p class="meta-sub">Supervisor: Prof. Dr. Eyüp Doğan</p>
+        <p style="margin-top: 0.45rem; color: var(--muted);">
+          Contributed to a TÜBİTAK-funded project investigating Turkish households' willingness to pay for renewable electricity. Designed and implemented a contingent valuation survey of 2,500 households across 12 metropolitan cities in Turkey using stratified random sampling. Applied Tobit, Probit, and Logit econometric models to estimate willingness to pay and identify socioeconomic determinants of support for renewable energy, resulting in peer-reviewed publications in <em>The Electricity Journal</em> and <em>Environmental Science and Pollution Research</em>.
+        </p>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <p class="section-desc">Peer-reviewed articles, conference proceedings, and manuscripts under review</p>
+
+      <div class="pub-item">
+        <span class="badge">Journal Article · 2026</span>
+        <h3>Benchmarking large language models for target-based financial sentiment and stock return</h3>
+        <p class="pub-citation">Muhammad, I., Rospocher, M., Žitnik, S., &amp; Knez, T. (2026). <em>International Journal of Data Science and Analytics</em>.</p>
+        <a href="https://doi.org/10.1007/s41060-026-01201-x" target="_blank">https://doi.org/10.1007/s41060-026-01201-x →</a>
+      </div>
+
+      <div class="pub-item">
+        <span class="badge">Journal Article · 2025</span>
+        <h3>On assessing the performance of LLMs for target-level sentiment analysis in financial news headlines</h3>
+        <p class="pub-citation">Muhammad, I., &amp; Rospocher, M. (2025). <em>Algorithms</em>, 18(1), 46.</p>
+        <a href="https://doi.org/10.3390/a18010046" target="_blank">https://doi.org/10.3390/a18010046 →</a>
+      </div>
+
+      <div class="pub-item">
+        <span class="badge">Conference Proceedings · 2025</span>
+        <h3>Benchmarking large language models for target-based financial sentiment analysis</h3>
+        <p class="pub-citation">Muhammad, I., Rospocher, M., Knez, T., &amp; Žitnik, S. (2025). In <em>Proceedings of the Eleventh Italian Conference on Computational Linguistics (CLiC-it 2025)</em>, Cagliari, Italy, Sept 24–26, 2025. CEUR Workshop Proceedings.</p>
+        <a href="https://ceur-ws.org/Vol-4112/73_main_long.pdf" target="_blank">ceur-ws.org/Vol-4112/73_main_long.pdf →</a>
+      </div>
+
+      <div class="pub-item">
+        <span class="badge">Journal Article · 2021</span>
+        <h3>Nexus between willingness to pay for renewable energy sources: Evidence from Turkey</h3>
+        <p class="pub-citation">Muhammad, I., Shabbir, M. S., Saleem, S., Bilal, K., &amp; Ulucak, R. (2021). <em>Environmental Science and Pollution Research</em>, 28(3), 2972–2986.</p>
+        <a href="https://doi.org/10.1007/s11356-020-10414-x" target="_blank">https://doi.org/10.1007/s11356-020-10414-x →</a>
+      </div>
+
+      <div class="pub-item">
+        <span class="badge">Journal Article · 2019</span>
+        <h3>The dynamic impact of foreign portfolio investment on stock prices in Pakistan</h3>
+        <p class="pub-citation">Shabbir, M. S., &amp; Muhammad, I. (2019). <em>Transnational Corporations Review</em>, 11(2), 166–178.</p>
+        <a href="https://doi.org/10.1080/19186444.2019.1616508" target="_blank">https://doi.org/10.1080/19186444.2019.1616508 →</a>
+      </div>
+
+      <div class="pub-item">
+        <span class="badge">Journal Article · 2019</span>
+        <h3>Willingness to pay for renewable electricity: A contingent valuation study in Turkey</h3>
+        <p class="pub-citation">Dogan, E., &amp; Muhammad, I. (2019). <em>The Electricity Journal</em>, 32(10), 106677.</p>
+        <a href="https://doi.org/10.1016/j.tej.2019.106677" target="_blank">https://doi.org/10.1016/j.tej.2019.106677 →</a>
+      </div>
+
+      <div class="pub-item">
+        <span class="badge badge-muted">Under Review</span>
+        <h3>Forecasting Risk-Adjusted Stock Returns with Firm-Specific News Sentiment: Evidence from Large Language Models</h3>
+        <p class="pub-citation">Muhammad, I., Rospocher, M., Minozzo, M., &amp; Biemann, C. <em>Journal of Forecasting</em> (under review).</p>
+      </div>
+    </section>
+
+    <!-- CONFERENCES & WORKSHOPS -->
+    <section id="conferences">
+      <h2>Conferences &amp; Workshops</h2>
+      <p class="section-desc">Conference presentations and professional development seminars</p>
+
+      <h4>Conferences</h4>
+      <ul class="clean-list">
+        <li><strong>CLiC-it 2025 (Cagliari, Italy, Sept 24–26, 2025):</strong> Presented <em>Benchmarking Large Language Models for Target-Based Financial Sentiment Analysis</em> (11th Italian Conference on Computational Linguistics).</li>
+        <li><strong>6th Graduate Conference on Social Sciences, Humanities, and Management (Istanbul, Türkiye, June 15, 2023):</strong> Presented <em>Do Trade Liberalization Policies Affect the Green Energy Transition? Nexus among Environmental Degradation, Green Energy, and Oil Prices in OECD Countries</em>.</li>
+        <li><strong>4th Graduate Conference on Social Sciences, Humanities, and Management (Ibn Haldun University, Istanbul, Türkiye, 2021):</strong> Presented <em>Investigating the Association Between International Tourism, Green Technological Innovations, and Transportation-Related CO₂ Emissions</em>.</li>
+        <li><strong>ICBEL 2018 (Istanbul, Türkiye, 2018):</strong> Presented <em>Estimating the Willingness to Pay for Renewable Energy in Turkey</em> (14th International Conference on Business, Economics, and Law).</li>
+        <li><strong>1st International Conference on Sociology and Economics (Kayseri, Türkiye, 2017):</strong> Presented <em>Reinvestigating the Validity of the Environmental Kuznets Curve (EKC) Hypothesis in Türkiye</em>.</li>
+      </ul>
+
+      <h4>Professional Development</h4>
+      <ul class="clean-list">
+        <li><strong>Brown Bag Seminar Series</strong>, Dept. of Economics, University of Verona, Verona, Italy (2024–2026).</li>
+        <li><strong>Data Science Lab Online Seminar Series</strong>, Hertie School, Berlin, Germany (Online, 2024–2026).</li>
+        <li><strong>4th National Artificial Intelligence Seminar</strong>, Artificial Intelligence Technology Center (AITeC), National Centre for Physics, Islamabad, Pakistan (2025).</li>
+        <li><strong>International Media Training Camp</strong>, Islamic Cooperation Youth Forum &amp; Ministry of Youth and Sports of Türkiye, Samsun, Türkiye (2019).</li>
+      </ul>
+    </section>
+
+    <!-- SERVICES & BOOKING -->
+    <section id="services">
+      <h2>Services &amp; Collaboration</h2>
+      <p class="section-desc">Open to research collaborations, data analytics, and academic mentoring</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Quantitative &amp; Econometric Analysis</h3>
+          <p class="meta-sub">Panel/time-series modelling, causal inference, survey/contingent valuation analysis, and empirical research design.</p>
+        </div>
+        <div class="card">
+          <h3>NLP &amp; LLM Text Analytics</h3>
+          <p class="meta-sub">Financial sentiment analysis, LLM benchmarking, text mining, and structured insight extraction from unstructured text.</p>
+        </div>
+        <div class="card">
+          <h3>Research &amp; Academic Guidance</h3>
+          <p class="meta-sub">Manuscript review, empirical methodology feedback, and advice on international Ph.D. and research fellowships.</p>
+        </div>
+      </div>
+
+      <div id="booking" class="card" style="margin-top: 1.8rem;">
+        <h3>Send a Message</h3>
+        <p class="meta-sub">Opens a pre-filled email to <strong>iftikhar.muhammad@univr.it</strong> in your mail app—nothing is stored on a server.</p>
+        <form onsubmit="sendInquiry(event)">
+          <input type="text" id="senderName" placeholder="Your Name" required />
+          <select id="inquiryTopic">
+            <option value="Research Collaboration">Research Collaboration</option>
+            <option value="Quantitative & Econometric Analysis">Quantitative &amp; Econometric Analysis</option>
+            <option value="NLP & LLM Text Analytics">NLP &amp; LLM Text Analytics</option>
+            <option value="Academic & PhD Guidance">Academic &amp; PhD Guidance</option>
+          </select>
+          <textarea id="inquiryNote" rows="3" placeholder="A short note about your project or question" required></textarea>
+          <button type="submit" class="btn">Compose email</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="border-bottom: none;">
+      <h2>Contact</h2>
+      <p class="section-desc">University of Verona &amp; external academic profiles</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Office Address</h3>
+          <p class="meta-sub">
+            University of Verona<br />
+            Dept. of Economics<br />
+            Via Cantarane, 24<br />
+            37129 Verona, Italy
+          </p>
+        </div>
+        <div class="card">
+          <h3>Direct Email &amp; Profiles</h3>
+          <p class="meta-sub" style="margin-bottom: 0.75rem;">
+            ✉ <a href="mailto:iftikhar.muhammad@univr.it">iftikhar.muhammad@univr.it</a>
+          </p>
+          <p>
+            <a href="https://www.linkedin.com" target="_blank">LinkedIn</a> ·
+            <a href="https://github.com/iftikharm895" target="_blank">GitHub</a> ·
+            <a href="https://sites.google.com/view/iftikharm" target="_blank">Google Sites</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Iftikhar Muhammad, Ph.D. · Hosted on GitHub Pages
+  </footer>
+
+  <script>
+    function sendInquiry(e) {
+      e.preventDefault();
+      const recipient = "iftikhar.muhammad@univr.it";
+      const name = document.getElementById("senderName").value.trim();
+      const topic = document.getElementById("inquiryTopic").value;
+      const note = document.getElementById("inquiryNote").value.trim();
+      const subject = encodeURIComponent(`${topic} — Inquiry from ${name}`);
+      const body = encodeURIComponent(`Hello Iftikhar,\n\nName: ${name}\nTopic: ${topic}\n\nMessage:\n${note}`);
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
